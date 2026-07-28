@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SKCET Admissions — Registration</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap');
+
+  :root{
+    --navy: #16233F;
+    --navy-deep: #0E1830;
+    --gold: #C89B3C;
+    --gold-soft: #E4C77E;
+    --paper: #F7F6F2;
+    --ink: #232A36;
+    --ink-soft: #6B7280;
+    --line: #DEDBD2;
+    --error: #B3413A;
+  }
+
+  *{ box-sizing: border-box; }
+
+  body{
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap{
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    min-height: 100vh;
+  }
+
+  /* ---------- LEFT PANEL ---------- */
+  .side{
+    background: linear-gradient(165deg, var(--navy) 0%, var(--navy-deep) 100%);
+    color: #F2EFE8;
+    padding: 48px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .side::before{
+    content: "";
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 260px; height: 260px;
+    border: 1px solid rgba(228,199,126,0.18);
+    border-radius: 50%;
+  }
+  .side::after{
+    content: "";
+    position: absolute;
+    bottom: -120px; right: -40px;
+    width: 340px; height: 340px;
+    border: 1px solid rgba(228,199,126,0.1);
+    border-radius: 50%;
+  }
+
+  .crest{
+    width: 52px; height: 52px;
+    border: 1.5px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Source Serif 4', serif;
+    font-weight: 700;
+    font-size: 20px;
+    color: var(--gold-soft);
+    margin-bottom: 28px;
+  }
+
+  .side h1{
+    font-family: 'Source Serif 4', serif;
+    font-weight: 600;
+    font-size: 28px;
+    line-height: 1.25;
+    margin: 0 0 6px;
+    letter-spacing: 0.2px;
+  }
+  .side .sub{
+    font-size: 13px;
+    color: var(--gold-soft);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 34px;
+  }
+
+  .side p.lead{
+    font-size: 14.5px;
+    line-height: 1.7;
+    color: #C8CCD8;
+    max-width: 30ch;
+    margin-bottom: 40px;
+  }
+
+  .ticket{
+    position: relative;
+    z-index: 2;
+    background: rgba(247,246,242,0.06);
+    border: 1px solid rgba(228,199,126,0.3);
+    border-radius: 10px;
+    padding: 20px 20px 22px;
+    margin-top: auto;
+  }
+  .ticket .row{
+    display: flex;
+    justify-content: space-between;
+    font-size: 11.5px;
+    color: #9DA4B5;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+  }
+  .ticket .value{
+    font-family: 'Source Serif 4', serif;
+    font-size: 15px;
+    color: #F2EFE8;
+  }
+  .ticket .stub{
+    border-top: 1px dashed rgba(228,199,126,0.35);
+    margin-top: 14px;
+    padding-top: 12px;
+    font-size: 11px;
+    color: #9DA4B5;
+    display: flex;
+    justify-content: space-between;
+    letter-spacing: 0.5px;
+  }
+  .ticket .stub b{ color: var(--gold-soft); font-weight: 600; }
+
+  .steps{
+    list-style: none;
+    padding: 0; margin: 0 0 36px;
+    font-size: 13px;
+    color: #9DA4B5;
+  }
+  .steps li{
+    display: flex; align-items: center; gap: 10px;
+    padding: 7px 0;
+  }
+  .steps .dot{
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(228,199,126,0.4);
+    flex-shrink: 0;
+  }
+  .steps li.active{ color: #F2EFE8; }
+  .steps li.active .dot{ background: var(--gold); }
+
+  /* ---------- RIGHT PANEL / FORM ---------- */
+  .content{
+    padding: 52px 64px 70px;
+    max-width: 720px;
+  }
+
+  .content h2{
+    font-family: 'Source Serif 4', serif;
+    font-size: 26px;
+    font-weight: 600;
+    margin: 0 0 4px;
+    color: var(--navy);
+  }
+  .content > .desc{
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-bottom: 36px;
+  }
+
+  fieldset{
+    border: none;
+    padding: 0;
+    margin: 0 0 34px;
+  }
+  legend{
+    font-family: 'Source Serif 4', serif;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--navy);
+    padding: 0 0 10px;
+    border-bottom: 1px solid var(--line);
+    width: 100%;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+  }
+  legend .no{
+    font-family: 'Inter', sans-serif;
+    color: var(--gold);
+    font-weight: 700;
+    font-size: 13px;
+  }
+
+  .grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 22px;
+  }
+  .grid .full{ grid-column: 1 / -1; }
+
+  label{
+    display: block;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 7px;
+    letter-spacing: 0.2px;
+  }
+  label .opt{
+    font-weight: 400;
+    color: var(--ink-soft);
+    text-transform: none;
+  }
+
+  input, select, textarea{
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    padding: 11px 13px;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  textarea{ resize: vertical; min-height: 80px; }
+
+  input:hover, select:hover, textarea:hover{ border-color: #C6C2B6; }
+
+  input:focus, select:focus, textarea:focus{
+    outline: none;
+    border-color: var(--navy);
+    box-shadow: 0 0 0 3px rgba(22,35,63,0.1);
+  }
+
+  input:focus-visible, select:focus-visible, textarea:focus-visible{
+    outline: 2px solid var(--gold);
+    outline-offset: 1px;
+  }
+
+  ::placeholder{ color: #A7A69C; }
+
+  .radio-group, .check-group{
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+    padding-top: 4px;
+  }
+  .radio-group label, .check-group label{
+    display: flex; align-items: center; gap: 8px;
+    font-weight: 400;
+    font-size: 14px;
+    margin-bottom: 0;
+    cursor: pointer;
+  }
+  .radio-group input, .check-group input{
+    width: auto;
+    accent-color: var(--navy);
+  }
+
+  .hint{
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin-top: 6px;
+  }
+
+  .upload{
+    border: 1.5px dashed var(--line);
+    border-radius: 8px;
+    padding: 18px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink-soft);
+    background: #FCFBF9;
+  }
+  .upload b{ color: var(--navy); font-weight: 600; }
+
+  .declaration{
+    background: #FCFBF9;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 18px 20px;
+    font-size: 13px;
+    color: var(--ink-soft);
+    line-height: 1.6;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .declaration input{ width: auto; margin-top: 3px; accent-color: var(--navy); }
+
+  .actions{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
+  }
+
+  .btn-primary{
+    background: var(--navy);
+    color: #F2EFE8;
+    border: none;
+    border-radius: 7px;
+    padding: 13px 30px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Inter', sans-serif;
+    cursor: pointer;
+    transition: background .15s, transform .1s;
+    width: auto;
+  }
+  .btn-primary:hover{ background: #1E2E52; }
+  .btn-primary:active{ transform: translateY(1px); }
+
+  .save-note{
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+  .save-note b{ color: var(--navy); }
+
+  @media (max-width: 860px){
+    .wrap{ grid-template-columns: 1fr; }
+    .side{ padding: 36px 28px; }
+    .content{ padding: 36px 24px 60px; }
+    .grid{ grid-template-columns: 1fr; }
+    .ticket{ margin-top: 32px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- LEFT: institute + progress -->
+  <aside class="side">
+    <div class="crest">SK</div>
+    <div class="sub">Admissions 2026&ndash;27</div>
+    <h1>Sri Krishna College of Engineering &amp; Technology</h1>
+    <p class="lead">Coimbatore, Tamil Nadu &mdash; Autonomous institution affiliated to Anna University. Begin your application below; you can save and resume anytime.</p>
+
+    <ul class="steps">
+      <li class="active"><span class="dot"></span> 1. Candidate details</li>
+      <li><span class="dot"></span> 2. Academic records</li>
+      <li><span class="dot"></span> 3. Programme choice</li>
+      <li><span class="dot"></span> 4. Document upload</li>
+      <li><span class="dot"></span> 5. Review &amp; submit</li>
+    </ul>
+
+    <div class="ticket">
+      <div class="row"><span>Application no.</span><span class="value">SKCET/26/&mdash;</span></div>
+      <div class="row"><span>Status</span><span class="value" style="color:#E4C77E">Draft</span></div>
+      <div class="stub">
+        <span>Issued on submission</span>
+        <b>Keep for reference</b>
+      </div>
+    </div>
+  </aside>
+
+  <!-- RIGHT: form -->
+  <main class="content">
+    <h2>Candidate Registration Form</h2>
+    <p class="desc">Fields marked <span style="color:var(--error)">*</span> are mandatory. Have your Class XII mark sheet and a passport photo ready before you start.</p>
+
+    <form id="admissionForm" novalidate>
+
+      <fieldset>
+        <legend><span class="no">01</span> Personal details</legend>
+        <div class="grid">
+          <div>
+            <label for="fname">Full name <span style="color:var(--error)">*</span></label>
+            <input type="text" id="fname" name="fname" placeholder="As per Class XII certificate" required>
+          </div>
+          <div>
+            <label for="dob">Date of birth <span style="color:var(--error)">*</span></label>
+            <input type="date" id="dob" name="dob" required>
+          </div>
+          <div>
+            <label for="gender">Gender <span style="color:var(--error)">*</span></label>
+            <select id="gender" name="gender" required>
+              <option value="" selected disabled>Select</option>
+              <option>Female</option>
+              <option>Male</option>
+              <option>Non-binary</option>
+              <option>Prefer not to say</option>
+            </select>
+          </div>
+          <div>
+            <label for="nationality">Nationality <span style="color:var(--error)">*</span></label>
+            <input type="text" id="nationality" name="nationality" value="Indian" required>
+          </div>
+          <div class="full">
+            <label>Category <span style="color:var(--error)">*</span></label>
+            <div class="radio-group">
+              <label><input type="radio" name="category" value="OC" required> OC</label>
+              <label><input type="radio" name="category" value="BC"> BC</label>
+              <label><input type="radio" name="category" value="MBC"> MBC</label>
+              <label><input type="radio" name="category" value="SC"> SC</label>
+              <label><input type="radio" name="category" value="ST"> ST</label>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="no">02</span> Contact information</legend>
+        <div class="grid">
+          <div>
+            <label for="email">Email address <span style="color:var(--error)">*</span></label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+          </div>
+          <div>
+            <label for="phone">Mobile number <span style="color:var(--error)">*</span></label>
+            <input type="tel" id="phone" name="phone" placeholder="10-digit number" pattern="[0-9]{10}" required>
+          </div>
+          <div class="full">
+            <label for="address">Postal address <span style="color:var(--error)">*</span></label>
+            <textarea id="address" name="address" placeholder="Door no., street, city, district" required></textarea>
+          </div>
+          <div>
+            <label for="state">State <span style="color:var(--error)">*</span></label>
+            <input type="text" id="state" name="state" value="Tamil Nadu" required>
+          </div>
+          <div>
+            <label for="pincode">PIN code <span style="color:var(--error)">*</span></label>
+            <input type="text" id="pincode" name="pincode" pattern="[0-9]{6}" placeholder="6-digit PIN" required>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="no">03</span> Academic record</legend>
+        <div class="grid">
+          <div>
+            <label for="board">Board <span style="color:var(--error)">*</span></label>
+            <select id="board" name="board" required>
+              <option value="" selected disabled>Select</option>
+              <option>State Board (TN)</option>
+              <option>CBSE</option>
+              <option>ICSE</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="school">School name <span style="color:var(--error)">*</span></label>
+            <input type="text" id="school" name="school" required>
+          </div>
+          <div>
+            <label for="cutoff">Class XII aggregate % <span style="color:var(--error)">*</span></label>
+            <input type="number" id="cutoff" name="cutoff" min="0" max="100" step="0.01" placeholder="e.g. 92.5" required>
+          </div>
+          <div>
+            <label for="rank">TNEA application no. <span class="opt">(if available)</span></label>
+            <input type="text" id="rank" name="rank" placeholder="Optional at this stage">
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="no">04</span> Programme preference</legend>
+        <div class="grid">
+          <div class="full">
+            <label for="branch1">First preference &mdash; branch <span style="color:var(--error)">*</span></label>
+            <select id="branch1" name="branch1" required>
+              <option value="" selected disabled>Select a branch</option>
+              <option>Computer Science &amp; Engineering</option>
+              <option>Artificial Intelligence &amp; Data Science</option>
+              <option>Electronics &amp; Communication Engineering</option>
+              <option>Electrical &amp; Electronics Engineering</option>
+              <option>Mechanical Engineering</option>
+              <option>Civil Engineering</option>
+              <option>Information Technology</option>
+              <option>Biomedical Engineering</option>
+            </select>
+          </div>
+          <div class="full">
+            <label for="branch2">Second preference &mdash; branch <span class="opt">(optional)</span></label>
+            <select id="branch2" name="branch2">
+              <option value="" selected>None</option>
+              <option>Computer Science &amp; Engineering</option>
+              <option>Artificial Intelligence &amp; Data Science</option>
+              <option>Electronics &amp; Communication Engineering</option>
+              <option>Electrical &amp; Electronics Engineering</option>
+              <option>Mechanical Engineering</option>
+              <option>Civil Engineering</option>
+              <option>Information Technology</option>
+              <option>Biomedical Engineering</option>
+            </select>
+          </div>
+          <div class="full">
+            <label>Hostel accommodation required?</label>
+            <div class="radio-group">
+              <label><input type="radio" name="hostel" value="yes"> Yes</label>
+              <label><input type="radio" name="hostel" value="no" checked> No</label>
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span class="no">05</span> Document upload</legend>
+        <div class="grid">
+          <div>
+            <label for="photo">Passport-size photograph <span style="color:var(--error)">*</span></label>
+            <div class="upload"><b>Choose file</b> &mdash; JPG/PNG, under 200KB
+              <input type="file" id="photo" name="photo" accept="image/*" style="margin-top:10px; border:none; padding:0;">
+            </div>
+          </div>
+          <div>
+            <label for="marksheet">Class XII mark sheet <span style="color:var(--error)">*</span></label>
+            <div class="upload"><b>Choose file</b> &mdash; PDF, under 2MB
+              <input type="file" id="marksheet" name="marksheet" accept="application/pdf" style="margin-top:10px; border:none; padding:0;">
+            </div>
+          </div>
+        </div>
+      </fieldset>
+
+      <div class="declaration">
+        <input type="checkbox" id="declare" name="declare" required>
+        <label for="declare" style="margin:0; font-weight:400;">
+          I declare that the information given above is true to the best of my knowledge. I understand that any
+          false statement may lead to cancellation of my candidature at any stage of the admission process.
+        </label>
+      </div>
+
+      <div class="actions">
+        <span class="save-note">Progress is saved locally as <b>Draft</b> until submitted.</span>
+        <button type="submit" class="btn-primary">Submit registration</button>
+      </div>
+
+    </form>
+  </main>
+
+</div>
+
+<script>
+  document.getElementById('admissionForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    if (this.checkValidity()) {
+      alert('Registration captured. SKCET admissions will contact you at the email/phone provided.');
+    } else {
+      this.reportValidity();
+    }
+  });
+</script>
+
+</body>
+</html>
